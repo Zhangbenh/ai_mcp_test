@@ -1,0 +1,15 @@
+.DS_Store
+node_modules/
+.venv/
+.pio/
+dist/
+coverage/
+.next/
+*.log
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+apps/companion/bin/
+apps/companion/.cache/

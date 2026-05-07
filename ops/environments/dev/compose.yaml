@@ -1,0 +1,62 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    env_file:
+      - ./stack.env
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+  minio:
+    image: minio/minio:RELEASE.2026-04-10T00-00-00Z
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    env_file:
+      - ./stack.env
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+
+  cloud:
+    image: node:22-alpine
+    restart: unless-stopped
+    working_dir: /workspace
+    command: sh -lc "corepack enable pnpm && pnpm install && pnpm dev:cloud"
+    env_file:
+      - ./stack.env
+    ports:
+      - "4000:4000"
+    volumes:
+      - ../../../:/workspace
+    depends_on:
+      - postgres
+      - redis
+      - minio
+
+  web:
+    image: node:22-alpine
+    restart: unless-stopped
+    working_dir: /workspace
+    command: sh -lc "corepack enable pnpm && pnpm install && pnpm dev:web"
+    env_file:
+      - ./stack.env
+    ports:
+      - "3000:3000"
+    volumes:
+      - ../../../:/workspace
+    depends_on:
+      - cloud
+
+volumes:
+  postgres_data:
+  minio_data:

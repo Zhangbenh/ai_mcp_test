@@ -1,0 +1,11 @@
+{
+  "version": "0.0.0",
+  "channel": "staging",
+  "platform": "macos-arm64",
+  "artifactName": "companion.pkg",
+  "artifactSha256": "replace-me",
+  "minimumCloudVersion": "0.1.0",
+  "signingFingerprint": "replace-me",
+  "publishedAt": "2026-05-07T00:00:00Z",
+  "rollbackVersion": "0.0.0"
+}

@@ -1,0 +1,41 @@
+{
+  "name": "mcu-ai-platform",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.0.7",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev:companion": "bash ./scripts/dev-companion.sh",
+    "dev:web": "pnpm --filter @mcu-ai-platform/web dev",
+    "dev:cloud": "pnpm --filter @mcu-ai-platform/cloud dev",
+    "open:webusb": "bash ./scripts/open-microbit-python-editor.sh",
+    "build": "pnpm -r --filter @mcu-ai-platform/* --if-present build && pnpm build:companion",
+    "build:companion": "bash ./scripts/build-companion.sh",
+    "setup:toolchains": "bash ./scripts/install-mcu-toolchains.sh",
+    "check:host": "bash ./scripts/check-host-baseline.sh",
+    "lint": "pnpm -r --filter @mcu-ai-platform/* --if-present lint",
+    "test": "pnpm -r --filter @mcu-ai-platform/* --if-present test",
+    "typecheck": "pnpm -r --filter @mcu-ai-platform/* --if-present typecheck",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:node": "pnpm lint && pnpm typecheck && pnpm test && pnpm format:check",
+    "check:companion": "bash ./scripts/check-companion.sh",
+    "check": "pnpm check:node && pnpm check:companion"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.26.0",
+    "@types/node": "^22.15.18",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "eslint": "^9.26.0",
+    "globals": "^16.0.0",
+    "prettier": "^3.5.3",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.31.1",
+    "vitest": "^3.1.4"
+  }
+}

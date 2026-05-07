@@ -1,0 +1,55 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    env_file:
+      - ./stack.env
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+  minio:
+    image: minio/minio:RELEASE.2026-04-10T00-00-00Z
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    env_file:
+      - ./stack.env
+    volumes:
+      - minio_data:/data
+
+  cloud:
+    image: node:22-alpine
+    restart: unless-stopped
+    working_dir: /workspace
+    command: sh -lc "echo 'Replace with built cloud image before Sprint 4 staging validation' && tail -f /dev/null"
+    env_file:
+      - ./stack.env
+    ports:
+      - "4000:4000"
+    volumes:
+      - ../../../:/workspace
+    depends_on:
+      - postgres
+      - redis
+      - minio
+
+  web:
+    image: node:22-alpine
+    restart: unless-stopped
+    working_dir: /workspace
+    command: sh -lc "echo 'Replace with built web image before Sprint 4 staging validation' && tail -f /dev/null"
+    env_file:
+      - ./stack.env
+    ports:
+      - "3000:3000"
+    volumes:
+      - ../../../:/workspace
+    depends_on:
+      - cloud
+
+volumes:
+  postgres_data:
+  minio_data:
