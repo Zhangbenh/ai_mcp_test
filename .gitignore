@@ -13,3 +13,4 @@ coverage/
 .env.production.local
 apps/companion/bin/
 apps/companion/.cache/
+apps/cloud/.data/

@@ -81,7 +81,7 @@ Sprint 1 原始目标为：完成仓库基建、开发环境和最小发布骨�
 本阶段通过的最小质量门禁如下：
 
 ```bash
-npm run check
+pnpm check
 ```
 
 覆盖内容：

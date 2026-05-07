@@ -59,6 +59,5 @@ scripts/         根级启动、构建与检查脚本
 
 - `pnpm setup:toolchains`：安装仓库级 PlatformIO Core 与 micro:bit 路径工具。
 - `pnpm check:host`：输出本机 Node、Go、Python、PlatformIO、串口与目标设备检测结果。
-- `pnpm open:webusb`：在系统 Chrome / Edge 中打开官方 micro:bit Python Editor，使用原生 WebUSB 设备选择器完成烧录。
 - [ops/environments/README.md](ops/environments/README.md)：查看 dev / staging 环境骨架。
 - [ops/releases/companion/README.md](ops/releases/companion/README.md)：查看 Companion 安装、签名、升级骨架。

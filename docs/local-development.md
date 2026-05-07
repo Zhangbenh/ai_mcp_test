@@ -2,7 +2,7 @@
 
 ## 1. 目标
 
-本文档用于支撑 Sprint 1 的本地开发环境初始化，使新机器可以按统一步骤拉起前端、云端和 Companion 占位工程。
+本文档用于支撑当前阶段的本地开发环境初始化，使新机器可以按统一步骤拉起前端、云端和 Companion，并进入 Sprint 3 的项目主线。
 
 ## 2. 前置依赖
 
@@ -47,6 +47,14 @@ pnpm dev:cloud
 
 默认端口：4000。
 
+Sprint 3 新增接口：
+
+- `GET /projects`
+- `POST /projects`
+- `GET /projects/:projectId`
+
+默认情况下，cloud 会把本地开发数据写入 `apps/cloud/.data/cloud-control-plane.json`。可通过环境变量 `MCU_CLOUD_DATA_DIR` 覆盖该目录。
+
 ### 4.3 本地 Companion
 
 ```bash
@@ -77,6 +85,6 @@ pnpm check
 ## 6. 已知限制
 
 - 当前云端和前端仍是 Sprint 1 占位工程，只验证仓库承载面，不包含业务闭环。
+- 当前前端与云端已完成 Sprint 3 的项目创建、项目列表、项目详情和基础事件流闭环，但数据存储仍是面向单机开发的文件持久化实现。
 - 当前 Companion 的 `/local/devices` 返回空设备列表，仅为 Sprint 4 的真实设备发现预留接口形状。
 - 当前机器如果未接入 Arduino、ESP32、STM32、micro:bit 基准板卡，`pnpm check:host` 会明确提示“未检测到基准设备”，这不代表工具链安装失败。
-- 如果 VS Code 集成浏览器无法完成 micro:bit 的原生 WebUSB 设备选择，请执行 `pnpm open:webusb`，改用系统 Chrome / Edge 打开官方 Python Editor 后再点击 `Send to micro:bit`。

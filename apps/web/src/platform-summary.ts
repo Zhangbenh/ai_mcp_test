@@ -1,7 +1,21 @@
-export function getPlatformSummary() {
+export function getPlatformSummary(projectCount = 0, activeEventCount = 0) {
   return {
-    title: "单片机 AI 开发平台 Sprint 1 基础工程",
+    title: "单片机 AI 开发平台 Sprint 3 项目主线",
     description:
-      "当前仓库骨架围绕“云端控制平面 + 本地 Companion 执行平面”展开，为项目主线、事件流、共享契约和后续设备能力接入预留稳定落位。"
+      "当前前端已经围绕项目创建、项目列表和项目详情构建 Sprint 3 工作台，并直接消费 cloud 控制平面的基础数据模型与事件流。",
+    metrics: [
+      {
+        label: "项目数",
+        value: String(projectCount).padStart(2, "0")
+      },
+      {
+        label: "活动事件",
+        value: String(activeEventCount).padStart(2, "0")
+      },
+      {
+        label: "当前阶段",
+        value: "Sprint 3"
+      }
+    ]
   };
 }

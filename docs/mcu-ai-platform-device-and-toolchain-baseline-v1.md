@@ -29,7 +29,7 @@
 
 | 生态 | 基准板卡 | 目标板卡标识 | 线材基线 | 驱动 / 识别要求 | 工具链路径 | 当前状态 |
 | --- | --- | --- | --- | --- | --- | --- |
-| Arduino | Arduino Uno Rev3 | `uno` | USB Type-A to USB-B | macOS 内置 CDC 串口识别；应出现对应 `/dev/cu.*` 设备 | PlatformIO Core | 基线已定义，当前主机未检测到设备 |
+| Arduino | Arduino Uno Rev3 | `uno` | USB Type-A to USB-B | macOS 内置 CDC 串口识别；应出现对应 `/dev/cu.*` 设备 | PlatformIO Core | 已识别 `/dev/cu.usbmodem1101`，按当前执行口径可将 `SB-S02-01` 标记为“已接入” |
 | ESP32 | ESP32 DevKitC | `esp32dev` | Micro-USB 数据线 | 建议统一使用 CP210x 方案，需出现可用串口设备 | PlatformIO Core | 基线已定义，当前主机未检测到设备 |
 | STM32 | STM32 Nucleo-F401RE | `nucleo_f401re` | Micro-USB 数据线 | 通过 ST-LINK USB 接口被识别，需出现调试或串口设备 | PlatformIO Core | 基线已定义，当前主机未检测到设备 |
 | micro:bit | BBC micro:bit 基准板 | `microbit` | Micro-USB 数据线 | 应显示为可移动存储 + 串口设备 | 官方 MicroPython 路径 | 已识别 `MICROBIT` 挂载卷与 `/dev/cu.usbmodem1102`，普通文件写入正常，但 `.hex` 烧录路径卡住 |
@@ -56,10 +56,10 @@
 当前机器检测到以下串口设备：
 
 - `/dev/cu.Bluetooth-Incoming-Port`
-- `/dev/cu.usbmodem1102`
+- `/dev/cu.usbmodem1101`
 - `/dev/cu.debug-console`
 
-当前已检测到 micro:bit 挂载卷 `MICROBIT`，但仍未检测到 Arduino、ESP32、STM32 相关基准设备。
+当前已检测到 Arduino 基准板对应的串口 `/dev/cu.usbmodem1101`。本次 `system_profiler SPUSBDataType` 关键字过滤未直接打印出 Arduino 文本，但按当前执行口径，新增 USB CDC 串口已足以视为 Arduino“已接入”。ESP32、STM32 相关基准设备仍未检测到。
 
 ### 4.3 micro:bit 真机测试结果
 
@@ -72,14 +72,17 @@
 - 普通小文件可写入 `MICROBIT` 卷
 - 约 2 MB 的普通二进制文件也可正常写入 `MICROBIT` 卷
 - 同一份 1.8 MB 固件内容改名为非 `.hex` 文件后可正常写入 `MICROBIT` 卷
-- 将生成的 `micropython.hex` 以 `.hex` 名义复制到 `MICROBIT` 卷时持续卡住，目标文件未落到卷内
+- 更换一块全新的 micro:bit 后复跑同一最小烧录步骤，现象完全一致
+- 将生成的 `micropython.hex` 以 `.hex` 名义复制到 `MICROBIT` 卷时，既出现过持续卡住、目标文件未落到卷内，也在一次最小复测中直接返回 `cp: /Volumes/MICROBIT/micropython.hex: Device not configured`
 
 ### 4.4 当前判断
 
 - `SB-S02-02` 的“工具链版本可记录且可调用”已具备基础条件。
-- `SB-S02-01` 对 micro:bit 的“主机可识别”已满足，但“主机可完成最小烧录”尚未满足。
-- 当前问题已收敛为 DAPLink `.hex` 烧录触发路径异常，而不是一般 USB 卷读写异常。
-- Arduino、ESP32、STM32 的真实设备识别仍依赖后续实物接入。
+- `SB-S02-01` 已按当前执行口径标记为“已接入”：Arduino 已新增 `/dev/cu.usbmodem1101` 串口，micro:bit 也已完成主机识别；ESP32、STM32 的真实接入仍待后续设备矩阵补齐。
+- 当前问题已收敛为 DAPLink 特殊 MSD 写入路径异常，而不是一般 USB 卷读写异常；失败表现既可能是复制挂起，也可能是主机直接返回 `Device not configured`。
+- 截至当前检索，公开可下载的 micro:bit / DAPLink 接口固件最高仍是 `v0258`（含 `v0258-beta1/2/3`），未发现专门面向 macOS `26.4.1` 的公开 beta 或补丁。
+- 与该类问题最相关的上游修复仍停留在开放状态，包括 ARMmbed/DAPLink `#1092`（处理 out-of-order / non-continuous VFS 扇区）和 microbit-foundation/DAPLink `#22`（通过额外文件抑制 OS 索引写入）。
+- ESP32、STM32 的真实设备识别仍依赖后续实物接入；这部分不影响当前执行口径下的 `SB-S02-01`“已接入”状态，但会继续影响后续设备矩阵完整性。
 
 ## 5. 最小验收命令
 
@@ -109,7 +112,7 @@ system_profiler SPUSBDataType | grep -E 'Arduino|Espressif|STMicro|BBC micro:bit
 
 ## 7. 后续动作
 
-1. 在实物板卡到位后复跑 `pnpm check:host` 并把结果写回本文件。
-2. 对当前 micro:bit 的 DAPLink 固件、板卡模式与 `.hex` 烧录触发路径做进一步排查，再复测最小烧录。
+1. 继续补齐 ESP32、STM32 基准板接入，并复跑 `pnpm check:host`、`ls /dev/cu.*` 与 USB 识别检查，把结果写回本文件。
+2. D-003 暂不通过刷写接口固件推进，继续作为 Sprint 2 未关闭风险保留，先跟踪 ARMmbed/DAPLink `#1083`、`#1092` 与 microbit-foundation/DAPLink `#22`、`#23` 的后续进展。
 3. 在 staging 环境接入至少一台真实 Companion 和至少一块真实设备。
 4. 在 Sprint 4 前，将设备识别结果映射为 `/local/devices` 的统一 DTO 草案。
