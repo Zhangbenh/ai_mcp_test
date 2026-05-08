@@ -1,8 +1,8 @@
 export function getPlatformSummary(projectCount = 0, activeEventCount = 0) {
   return {
-    title: "单片机 AI 开发平台 Sprint 3 项目主线",
+    title: "单片机 AI 开发平台 Sprint 8 需求澄清闭环",
     description:
-      "当前前端已经围绕项目创建、项目列表和项目详情构建 Sprint 3 工作台，并直接消费 cloud 控制平面的基础数据模型与事件流。",
+      "当前前端已将 Sprint 4 的 Companion 本地运行时、Sprint 5 的工作流与事件投影，以及 Sprint 7-8 的 ProjectBrief 生成、风险拦截、上下文固化、人工确认和多轮澄清对话合并到同一工作台，可直接演示需求澄清闭环。",
     metrics: [
       {
         label: "项目数",
@@ -14,7 +14,7 @@ export function getPlatformSummary(projectCount = 0, activeEventCount = 0) {
       },
       {
         label: "当前阶段",
-        value: "Sprint 3"
+        value: "Sprint 8"
       }
     ]
   };

@@ -7,5 +7,14 @@ if ! command -v go >/dev/null 2>&1; then
   exit 1
 fi
 
-cd "$(dirname "$0")/../apps/companion"
-go run ./cmd/companion
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+BINARY_DIR="$ROOT_DIR/.dev-stack/bin"
+BINARY_PATH="$BINARY_DIR/companion-dev"
+
+mkdir -p "$BINARY_DIR"
+
+cd "$ROOT_DIR/apps/companion"
+go build -o "$BINARY_PATH" ./cmd/companion
+
+exec "$BINARY_PATH"

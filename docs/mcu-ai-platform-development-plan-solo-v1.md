@@ -94,7 +94,7 @@
 | 主线 | 核心内容 | 排序原则 |
 | --- | --- | --- |
 | A. 基础骨架线 | 工程基建、项目主线、事件模型、环境和配对 | 最先完成，不然后续模块无承载面 |
-| B. 方案生成线 | AI 任务运行时、ProjectBrief、HardwarePlan、WiringPlan、CodeBundle | 在本地执行前先把生成主线走通 |
+| B. 方案生成线 | AI 任务运行时、ProjectBrief、HardwarePlan、WiringPlan、CodeBundle、关键步骤对话侧边栏 | 在本地执行前先把生成主线与步骤内追问能力走通 |
 | C. 本地执行线 | BuildJob、FlashJob、ManualConfirmation、Companion、SerialSession | 在对象与事件模型稳定后推进 |
 | D. 稳定化发布线 | 样例项目、可观测性、安全、设备矩阵、发布演练 | 从中期开始持续插入，到末尾集中收口 |
 
@@ -116,7 +116,7 @@
 | WP-02 | 云端主线与项目模型 | 建立项目、版本、任务、事件统一骨架 | Projects、ProjectVersions、task_events、基础 API | WP-01 | 2 |
 | WP-06 | Companion 基础能力 | 建立配对、设备发现、健康检查和任务接收骨架 | Companion Shell、Local API、Cloud WS Client | WP-01 | 3 |
 | WP-03 | AI 任务运行时 | 落地 SkillRegistry、AI Orchestrator、Schema 校验和输出治理 | Skill 定义、模型调用链、OutputValidationService | WP-02 | 4 |
-| WP-04 | 需求澄清与方案生成 | 完成 ProjectBrief、HardwarePlan、WiringPlan 主流程 | Brief/Hardware/Wiring 生成接口与页面 | WP-02、WP-03 | 5 |
+| WP-04 | 需求澄清与方案生成 | 完成 ProjectBrief、HardwarePlan、WiringPlan 主流程 | Brief/Hardware/Wiring 生成接口、页面与关键步骤对话侧边栏 | WP-02、WP-03 | 5 |
 | WP-05 | 外部能力与知识资产 | 打通 MCP Gateway、External Skill Adapter、知识资料和模板 | Evidence 归一化、白名单目录、模板资产 | WP-03 | 6 |
 | WP-07 | 编译执行闭环 | 交付 CodeBundle、manifest、BuildJob 与本地编译 | Artifact、BuildJob、buildProject | WP-04、WP-06 | 7 |
 | WP-08 | 烧录与风险门控闭环 | 交付 FlashJob、SafetyReview、ManualConfirmation、本地执行门控 | FlashJob、ManualConfirmation、Local Execution Guard | WP-07 | 8 |
@@ -137,7 +137,7 @@
 | --- | --- | --- | --- | --- |
 | M0 启动与基建完成 | T0-T0+4 周 | 完成工程基建、设备准备、环境与节奏搭建 | 仓库、CI、环境、设备矩阵、发布骨架 | dev 环境稳定可用，设备到位，基础工程可运行 |
 | M1 项目主线与 Companion 骨架 | T0+5-T0+12 周 | 打通项目、版本、配对、事件与设备健康骨架 | Project 主线、Companion 配对、Local Health、基础事件流 | 能创建项目、看到设备健康状态、完成基础配对演示 |
-| M2 方案生成闭环 | T0+13-T0+24 周 | 打通需求澄清、硬件选型、接线生成、外部证据和 ManualConfirmation 基础流 | ProjectBrief、HardwarePlan、WiringPlan、规则门控、Evidence | 能完成方案生成闭环并处理人工确认 |
+| M2 方案生成闭环 | T0+13-T0+24 周 | 打通需求澄清、硬件选型、接线生成、外部证据和 ManualConfirmation 基础流 | ProjectBrief、HardwarePlan、WiringPlan、关键步骤对话侧边栏、规则门控、Evidence | 能完成方案生成闭环并处理人工确认 |
 | M3 代码与编译闭环 | T0+25-T0+36 周 | 打通 CodeBundle、Artifact、BuildJob、本地编译与构建事件链 | manifest、BuildJob、编译页面、构建日志与回放 | 至少 2 类生态完成从 CodeBundle 到 BuildJob succeeded 的端到端演示 |
 | M4 烧录与调试闭环 | T0+37-T0+48 周 | 打通 FlashJob、SafetyReview、ManualConfirmation resolution、串口与调试分析主线 | FlashJob、SerialSession、DebugSession、教学解释 | 主流程可从项目创建走到烧录与调试分析 |
 | M5 稳定化与发布准备 | T0+49-T0+60 周 | 完成全矩阵回归、样例项目、发布演练与 Go/No-Go | RC 版本、回归报告、试点反馈、发布清单 | 满足发布门槛并完成试点签字 |
@@ -177,19 +177,21 @@
 
 | 项目 | 内容 |
 | --- | --- |
-| 目标 | 打通需求澄清和 ProjectBrief 主线 |
-| 关键开发项 | ProjectBrief schema、需求澄清页、Brief SSE 流式返回、OutputValidationService、风险提示最小流 |
-| 关键交付物 | ProjectBrief 生成、澄清问题、brief_confirmed 主线 |
-| 退出门槛 | 用户可以从项目想法生成结构化 Brief，并完成一次确认流程 |
+| 目标 | 打通需求澄清、ProjectBrief 与多轮澄清主线 |
+| 关键开发项 | ProjectBrief schema、需求澄清页、需求澄清对话侧边栏 MVP、Brief SSE 流式返回、OutputValidationService、风险提示最小流 |
+| 关键交付物 | ProjectBrief 生成、澄清问题、多轮对话澄清、brief_confirmed 主线 |
+| 退出门槛 | 用户可以从项目想法生成结构化 Brief，并通过多轮澄清完成一次确认流程 |
+
+补充约束：如果 Sprint 8 结束时前端仍停留在单页聚合工作台，而没有对齐技术方案第 8 节要求的多页面向导壳、共享对话侧边栏和页面级流转守卫，则必须在 Sprint 9 开始前执行一次不扩周数的 Sprint 8.5 对齐补齐；具体任务以 solo backlog 中的 `SB-S08A-*` 为准。
 
 ### 8.5 Sprint 9-10（第 17-20 周）
 
 | 项目 | 内容 |
 | --- | --- |
-| 目标 | 打通硬件选型和接线生成主线 |
-| 关键开发项 | HardwarePlan、WiringPlan、规则门控基础逻辑、ManualConfirmation 基础页、硬件选型页、接线页 |
-| 关键交付物 | HardwarePlan、WiringPlan、风险提示和人工确认入口 |
-| 退出门槛 | 用户可以从已确认 Brief 生成器件方案和接线建议，风险不确定时进入 ManualConfirmation |
+| 目标 | 先完成前端工作台对齐修正，再打通硬件选型、接线生成和步骤内追问主线 |
+| 关键开发项 | Sprint 8.5 前端对齐补齐（多页面向导壳、共享对话侧边栏、状态边界、实时事件边界）、HardwarePlan、WiringPlan、规则门控基础逻辑、ManualConfirmation 基础页、硬件选型页、接线页、步骤内对话侧边栏 |
+| 关键交付物 | 多页面工作台壳、HardwarePlan、WiringPlan、风险提示、人工确认入口与步骤内追问能力 |
+| 退出门槛 | 用户可以从已确认 Brief 进入对应步骤页面，继续生成器件方案和接线建议；风险不确定时进入 ManualConfirmation，且页面流转不再退化为单页聚合工作台 |
 
 ### 8.6 Sprint 11-12（第 21-24 周）
 
@@ -204,18 +206,18 @@
 
 | 项目 | 内容 |
 | --- | --- |
-| 目标 | 打通 CodeBundle、manifest、Artifact 主线 |
-| 关键开发项 | CodeBundle schema、manifest 生成、Artifact Service、代码工程页、README.generated、Explain Code 首版 |
-| 关键交付物 | 可下载代码工程、manifest、代码说明 |
+| 目标 | 打通 CodeBundle、manifest、Artifact 与代码解释追问主线 |
+| 关键开发项 | CodeBundle schema、manifest 生成、Artifact Service、代码工程页、README.generated、Explain Code 首版、代码工程页步骤内对话入口 |
+| 关键交付物 | 可下载代码工程、manifest、代码说明与上下文化追问入口 |
 | 退出门槛 | 用户可以基于已确认方案生成工程包和工程说明 |
 
 ### 8.8 Sprint 15-16（第 29-32 周）
 
 | 项目 | 内容 |
 | --- | --- |
-| 目标 | 打通 BuildJob 和本地编译闭环 |
-| 关键开发项 | BuildJob 落地、Companion prepareToolchain/buildProject、Health Checker、构建日志结构化、编译烧录页首版 |
-| 关键交付物 | BuildJob、构建事件链、构建日志、构建状态展示 |
+| 目标 | 打通 BuildJob、本地编译和构建结果追问闭环 |
+| 关键开发项 | BuildJob 落地、Companion prepareToolchain/buildProject、Health Checker、构建日志结构化、编译烧录页首版、构建失败上下文化追问入口 |
+| 关键交付物 | BuildJob、构建事件链、构建日志、构建状态展示与失败追问能力 |
 | 退出门槛 | Alpha：至少 2 类主控生态完成从 CodeBundle 到 BuildJob succeeded 的端到端演示 |
 
 ### 8.9 Sprint 17-18（第 33-36 周）
@@ -249,10 +251,10 @@
 
 | 项目 | 内容 |
 | --- | --- |
-| 目标 | 打通 DebugSession、调试分析和教学解释主线 |
-| 关键开发项 | DebugSession、日志摘要、调试分析、教学解释载荷、项目历史与版本页 |
-| 关键交付物 | 调试诊断页、教学解释、回退闭环、版本历史 |
-| 退出门槛 | Beta：主流程可从项目创建走到串口调试与异常分析，并能回退到对应步骤 |
+| 目标 | 打通 DebugSession、调试分析、教学解释和历史续聊主线 |
+| 关键开发项 | DebugSession、日志摘要、调试分析、教学解释载荷、项目历史与版本页、调试诊断页多轮对话、历史恢复后继续对话入口 |
+| 关键交付物 | 调试诊断页、教学解释、回退闭环、版本历史与历史续聊能力 |
+| 退出门槛 | Beta：主流程可从项目创建走到串口调试与异常分析，并能回退到对应步骤或基于历史上下文继续对话 |
 
 ### 8.13 Sprint 25-26（第 49-52 周）
 

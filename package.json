@@ -7,6 +7,9 @@
     "node": ">=22.0.0"
   },
   "scripts": {
+    "dev:stack": "bash ./scripts/dev-stack.sh",
+    "dev:stack:stop": "bash ./scripts/dev-stack.sh stop",
+    "dev:stack:status": "bash ./scripts/dev-stack.sh status",
     "dev:companion": "bash ./scripts/dev-companion.sh",
     "dev:web": "pnpm --filter @mcu-ai-platform/web dev",
     "dev:cloud": "pnpm --filter @mcu-ai-platform/cloud dev",

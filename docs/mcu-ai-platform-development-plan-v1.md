@@ -95,7 +95,7 @@
 | WP-01 | 工程基建与环境 | 建立仓库、CI/CD、环境、代码规范与发布骨架 | Monorepo 或多仓结构、CI、环境说明、基础脚手架 | 技术负责人 + 各端工程师 | P0 |
 | WP-02 | 云端主线与项目模型 | 建立项目、版本、任务、事件的统一骨架 | Projects、ProjectVersions、task_events、基础 API | 后端工程师 | P0 |
 | WP-03 | AI 任务运行时 | 落地 SkillRegistry、AI Orchestrator、Schema 校验与输出治理 | Skill 定义、模型调用链、OutputValidationService | AI 工程师 | P0 |
-| WP-04 | 需求澄清与方案生成 | 完成 ProjectBrief、HardwarePlan、WiringPlan 主流程 | Brief/Hardware/Wiring 生成接口与页面 | AI 工程师 + 前端 + 后端 | P0 |
+| WP-04 | 需求澄清与方案生成 | 完成 ProjectBrief、HardwarePlan、WiringPlan 主流程 | Brief/Hardware/Wiring 生成接口、页面与关键步骤对话侧边栏 | AI 工程师 + 前端 + 后端 | P0 |
 | WP-05 | 外部能力与知识资产 | 打通 MCP Gateway、External Skill Adapter、知识资料与模板 | Evidence 归一化、白名单目录、模板资产 | AI 工程师 + 后端 | P0 |
 | WP-06 | Companion 基础能力 | 建立配对、设备发现、健康检查、任务接收、日志回传骨架 | Companion Shell、Local API、Cloud WS Client | Go 工程师 | P0 |
 | WP-07 | 编译执行闭环 | 交付 CodeBundle、manifest、BuildJob 与本地编译 | Artifact、BuildJob、buildProject | 后端 + Go + 前端 | P0 |
@@ -110,7 +110,7 @@
 | --- | --- | --- | --- | --- |
 | M0 启动与基建完成 | T0-T0+2 周 | 完成工程基建和团队协作节奏搭建 | 仓库、CI、环境、设备矩阵、Sprint 机制 | 所有角色完成启动；dev 环境可用 |
 | M1 项目主线与 Companion 骨架 | T0+3-T0+6 周 | 打通项目、版本、配对、事件和设备健康骨架 | Project 主线、Companion 配对、Local Health、基础事件流 | 能创建项目并看到设备健康状态 |
-| M2 方案生成闭环 | T0+7-T0+10 周 | 打通需求澄清、硬件选型、接线生成与 ManualConfirmation 基础流 | ProjectBrief、HardwarePlan、WiringPlan、规则门控 | 能完成方案生成闭环并通过演示 |
+| M2 方案生成闭环 | T0+7-T0+10 周 | 打通需求澄清、硬件选型、接线生成与 ManualConfirmation 基础流 | ProjectBrief、HardwarePlan、WiringPlan、关键步骤对话侧边栏、规则门控 | 能完成方案生成闭环并通过演示 |
 | M3 代码与编译闭环 | T0+11-T0+14 周 | 打通 CodeBundle、Artifact、BuildJob 和本地编译 | manifest、BuildJob、编译页面、构建事件链 | 至少 2 类生态完成编译闭环演示 |
 | M4 烧录与调试闭环 | T0+15-T0+18 周 | 打通 FlashJob、串口会话、DebugSession 与教学解释 | FlashJob、SerialSession、DebugSession、教学解释 | 主流程可从创建项目走到调试分析 |
 | M5 稳定化与发布准备 | T0+19-T0+20 周 | 完成全矩阵回归、试点、发布演练与 Go/No-Go | RC 版本、回归报告、试点反馈、发布清单 | 满足发布门槛并完成试点签字 |
@@ -139,36 +139,36 @@
 
 | 项目 | 内容 |
 | --- | --- |
-| 目标 | 落地 AI 任务运行时骨架与需求澄清主线 |
-| 关键开发项 | Workflow Orchestrator、SkillRegistry、AI Orchestrator、ProjectBrief schema、OutputValidationService、需求澄清页、Brief SSE 流式返回 |
-| 关键交付物 | ProjectBrief 生成接口、澄清问题机制、基础 Event ViewModel 映射 |
-| 退出门槛 | 用户可以从项目想法生成结构化 ProjectBrief 草稿，并完成一次 brief_confirmed 演示 |
+| 目标 | 落地 AI 任务运行时骨架、需求澄清与对话侧边栏 MVP |
+| 关键开发项 | Workflow Orchestrator、SkillRegistry、AI Orchestrator、ProjectBrief schema、OutputValidationService、需求澄清页、需求澄清对话侧边栏 MVP、Brief SSE 流式返回 |
+| 关键交付物 | ProjectBrief 生成接口、澄清问题机制、步骤内对话入口、基础 Event ViewModel 映射 |
+| 退出门槛 | 用户可以从项目想法生成结构化 ProjectBrief 草稿，并完成一次多轮澄清与 brief_confirmed 演示 |
 
 ### 7.4 Sprint 4（第 7-8 周）
 
 | 项目 | 内容 |
 | --- | --- |
-| 目标 | 打通硬件选型、接线生成和规则门控闭环 |
-| 关键开发项 | HardwarePlan、WiringPlan、Rule Engine 基础规则、MCP Gateway 首批只读接入、External Skill Adapter 骨架、ManualConfirmation 基础页 |
-| 关键交付物 | 硬件选型页、接线页、风险提示、ManualConfirmation 基础流 |
+| 目标 | 打通硬件选型、接线生成、规则门控和步骤内追问闭环 |
+| 关键开发项 | HardwarePlan、WiringPlan、Rule Engine 基础规则、MCP Gateway 首批只读接入、External Skill Adapter 骨架、ManualConfirmation 基础页、硬件选型/接线步骤对话侧边栏 |
+| 关键交付物 | 硬件选型页、接线页、风险提示、ManualConfirmation 基础流与步骤内追问能力 |
 | 退出门槛 | M2 演示完成：从 ProjectBrief 生成 HardwarePlan 与 WiringPlan，风险不确定时能进入人工确认 |
 
 ### 7.5 Sprint 5（第 9-10 周）
 
 | 项目 | 内容 |
 | --- | --- |
-| 目标 | 打通代码工程生成、模板资产和 Artifact 主线 |
-| 关键开发项 | CodeBundle schema、manifest 生成、代码模板库、Artifact Service、代码工程页、Explain Code 首版 |
-| 关键交付物 | CodeBundle、manifest.json、工程说明、模板版本化管理 |
+| 目标 | 打通代码工程生成、模板资产、Artifact 与代码解释追问主线 |
+| 关键开发项 | CodeBundle schema、manifest 生成、代码模板库、Artifact Service、代码工程页、Explain Code 首版、代码工程页步骤内对话入口 |
+| 关键交付物 | CodeBundle、manifest.json、工程说明、模板版本化管理与代码追问入口 |
 | 退出门槛 | 用户可以基于已确认方案生成可下载的代码工程包，并查看代码解释 |
 
 ### 7.6 Sprint 6（第 11-12 周）
 
 | 项目 | 内容 |
 | --- | --- |
-| 目标 | 打通 BuildJob 与本地编译闭环 |
-| 关键开发项 | BuildJob schema 落地、Companion prepareToolchain/buildProject、Health Checker、构建日志结构化、编译烧录页首版、构建事件回流 |
-| 关键交付物 | BuildJob、构建日志、task.created/task.progress/task.succeeded/task.failed 事件链 |
+| 目标 | 打通 BuildJob、本地编译与构建结果追问闭环 |
+| 关键开发项 | BuildJob schema 落地、Companion prepareToolchain/buildProject、Health Checker、构建日志结构化、编译烧录页首版、构建事件回流、构建失败上下文化追问入口 |
+| 关键交付物 | BuildJob、构建日志、task.created/task.progress/task.succeeded/task.failed 事件链与失败追问能力 |
 | 退出门槛 | M3 Alpha：至少 2 类主控生态完成从 CodeBundle 到 BuildJob succeeded 的端到端演示 |
 
 ### 7.7 Sprint 7（第 13-14 周）
@@ -184,10 +184,10 @@
 
 | 项目 | 内容 |
 | --- | --- |
-| 目标 | 打通串口调试、调试诊断与教学解释闭环 |
-| 关键开发项 | SerialSession、DebugSession、串口 WebSocket、日志摘要、调试分析、教学解释载荷、项目历史与版本页 |
-| 关键交付物 | 调试诊断页、串口会话、DebugSession 结果、历史回放基础能力 |
-| 退出门槛 | M4 Beta：主流程可从项目创建走到串口调试与异常分析，并能回退到对应步骤 |
+| 目标 | 打通串口调试、调试诊断、教学解释与历史续聊闭环 |
+| 关键开发项 | SerialSession、DebugSession、串口 WebSocket、日志摘要、调试分析、教学解释载荷、项目历史与版本页、调试诊断页多轮对话、历史恢复后继续对话入口 |
+| 关键交付物 | 调试诊断页、串口会话、DebugSession 结果、历史回放基础能力与历史续聊入口 |
+| 退出门槛 | M4 Beta：主流程可从项目创建走到串口调试与异常分析，并能回退到对应步骤或基于历史上下文继续对话 |
 
 ### 7.9 Sprint 9（第 17-18 周）
 

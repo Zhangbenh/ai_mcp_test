@@ -21,6 +21,9 @@
 | `REDIS_URL` | 云端 | Redis 连接串 | 是 | 本地 `.env` / CI Secrets |
 | `S3_ENDPOINT` | 云端 | 对象存储地址 | 视部署而定 | 本地 `.env` / CI Secrets |
 | `S3_BUCKET` | 云端 | 对象存储桶名 | 否 | 本地 `.env` / CI Secrets |
+| `DEEPSEEK_API_KEY` | 云端 | Sprint 6 AI runtime 调用 DeepSeek Chat API 的鉴权密钥 | 是 | 本地 `.env` / CI Secrets |
+| `DEEPSEEK_BASE_URL` | 云端 | DeepSeek API 基础地址 | 否 | 本地 `.env` / CI Secrets |
+| `DEEPSEEK_MODEL` | 云端 | DeepSeek 默认模型选择 | 否 | 本地 `.env` / CI Secrets |
 | `COMPANION_CLOUD_WS_URL` | Companion | Companion 到云端 WS 地址 | 否 | 本地 `.env` |
 | `COMPANION_INSTANCE_ID` | Companion | 本机实例标识 | 否 | 本地 `.env` |
 
@@ -28,11 +31,12 @@
 
 以下内容将在后续 Sprint 接入，但从 Sprint 1 起禁止硬编码：
 
-- LLM 提供商 API Key
 - 第三方 MCP / 检索服务密钥
 - Sentry DSN
 - Companion 安装包签名证书
 - 发布渠道凭证
+
+当前 Sprint 6 的 LLM 提供商密钥具体指 `DEEPSEEK_API_KEY`。该值不得写入 `.env.example`、文档正文、测试样例或任何 Git 历史；只允许放在未提交的本地环境文件、部署 Secret 或 CI Secret 中。
 
 ## 5. 新增变量流程
 

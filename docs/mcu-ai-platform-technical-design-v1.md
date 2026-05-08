@@ -540,14 +540,16 @@ Workflow Orchestrator -> Project Context -> SkillRegistry -> RetrievalService ->
 | --- | --- | --- | --- |
 | 登录与环境检测页 | 完成登录、Companion 配对与本地环境健康检查 | 用户未登录，或当前设备尚未完成本地初始化 | 登录完成后可进入项目列表；健康检查未通过时禁用 build、flash、serial 入口 |
 | 项目列表页 | 展示项目、最近任务、设备在线状态与继续入口 | 用户已登录 | 选择项目后进入对应工作台，或进入项目创建页 |
-| 项目创建页 | 创建 Project 与初始 project_version，记录初始项目想法 | 用户发起新项目 | Project 创建成功后进入需求澄清页 |
-| 需求澄清页 | 展示和编辑 ProjectBrief 草稿、澄清问题与风险提示 | 已创建项目 | 只有在 ProjectBrief 被确认后才允许进入硬件选型页 |
-| 硬件选型页 | 展示候选 HardwarePlan、器件兼容性与推荐理由 | ProjectBrief 已确认 | 只有在用户确认 HardwarePlan 后才允许进入接线设计 |
-| 架构与接线页 | 展示 WiringPlan、连接说明、供电与引脚风险 | HardwarePlan 已确认 | 只有在 WiringPlan 被确认后才允许进入代码生成 |
-| 代码工程页 | 展示 CodeBundle、manifest、依赖、差异与版本说明 | WiringPlan 已确认 | CodeBundle 生成成功后才允许创建 BuildJob |
-| 编译烧录页 | 发起和观察 BuildJob、FlashJob、ManualConfirmation | 当前版本已有 CodeBundle | 构建失败时禁止烧录；确认未完成时禁止真实设备烧录 |
-| 调试诊断页 | 管理 SerialSession、DebugSession、异常摘要与建议 | 设备在线，且用户已进入调试阶段 | 串口未连接时只展示历史记录，不展示实时串口流 |
-| 项目历史与版本页 | 查看版本回放、审计记录、对象差异与回滚入口 | 任意项目上下文 | 默认只读，不直接修改当前活跃版本 |
+| 项目创建页 | 创建 Project 与初始 project_version，记录初始项目想法，并提供对话入口补充约束 | 用户发起新项目 | Project 创建成功后进入需求澄清页 |
+| 需求澄清页 | 展示和编辑 ProjectBrief 草稿、澄清问题、风险提示与多轮澄清对话 | 已创建项目 | 只有在 ProjectBrief 被确认后才允许进入硬件选型页 |
+| 硬件选型页 | 展示候选 HardwarePlan、器件兼容性与推荐理由，并支持追问备选方案和取舍 | ProjectBrief 已确认 | 只有在用户确认 HardwarePlan 后才允许进入接线设计 |
+| 架构与接线页 | 展示 WiringPlan、连接说明、供电与引脚风险，并支持追问接线与供电解释 | HardwarePlan 已确认 | 只有在 WiringPlan 被确认后才允许进入代码生成 |
+| 代码工程页 | 展示 CodeBundle、manifest、依赖、差异与版本说明，并支持代码解释与参数追问 | WiringPlan 已确认 | CodeBundle 生成成功后才允许创建 BuildJob |
+| 编译烧录页 | 发起和观察 BuildJob、FlashJob、ManualConfirmation，并支持围绕当前失败结果继续追问 | 当前版本已有 CodeBundle | 构建失败时禁止烧录；确认未完成时禁止真实设备烧录 |
+| 调试诊断页 | 管理 SerialSession、DebugSession、异常摘要与建议，并支持围绕同一 DebugSession 连续补充现象与日志 | 设备在线，且用户已进入调试阶段 | 串口未连接时只展示历史记录，不展示实时串口流 |
+| 项目历史与版本页 | 查看版本回放、审计记录、对象差异、回滚入口与恢复后继续对话入口 | 任意项目上下文 | 默认只读，不直接修改当前活跃版本 |
+
+对话侧边栏为项目工作台的跨步骤共用组件，默认在项目创建、需求澄清、硬件选型、架构与接线、代码工程、编译烧录、调试诊断和项目历史页可见。侧边栏必须绑定当前 `projectVersionId`、`currentStep` 和该步骤的主对象，只允许细化当前步骤，不允许直接推进步骤或绕过 `ManualConfirmation`。
 
 ### 8.2 前端状态划分
 
@@ -556,6 +558,7 @@ Workflow Orchestrator -> Project Context -> SkillRegistry -> RetrievalService ->
 | 状态域 | 主要内容 | 数据源 | 管理方式 | 约束 |
 | --- | --- | --- | --- | --- |
 | 服务端状态 | Project、ProjectBrief、HardwarePlan、WiringPlan、CodeBundle、BuildJob、FlashJob、ManualConfirmation、事件摘要 | 云端 API + SSE | TanStack Query | 作为业务状态唯一真源，组件不能维护第二份业务副本 |
+| 步骤内对话状态 | 当前步骤消息历史、候选追问、未提交输入、当前引用对象 | 云端 API + SSE + 本地草稿 | TanStack Query + Zustand | 必须绑定 `projectVersionId` 和 `currentStep`；切换步骤时默认只读历史，不复用到其他步骤 |
 | 本地 UI 状态 | 当前步骤、页签、抽屉开合、筛选条件、尚未提交的表单输入 | 用户当前会话 | Zustand | 只保存交互态，不保存云端对象真值 |
 | Companion 本地状态 | 设备在线情况、端口占用、串口连接状态、环境健康状态、本地待同步任务 | Companion Local API + 本地 WebSocket | 本地状态仓库 + WebSocket 事件归并 | 可作为执行前提示依据，但不能直接替代云端工作流状态 |
 

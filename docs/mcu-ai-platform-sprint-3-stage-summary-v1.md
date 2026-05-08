@@ -80,3 +80,15 @@ Sprint 3 原始目标为：建立项目主线和云端基础数据模型。
 按当前执行口径，Sprint 3 已完成并具备进入 Sprint 4 的条件。
 
 项目当前已经不再停留在 Sprint 1 占位工程，而是形成了一个可创建项目、可持久化首个版本、可查看事件摘要的最小前后端闭环。后续 Sprint 需要在保持这些对象边界稳定的前提下继续叠加 Companion、工作流和事件投影能力。
+
+## 8. 归档确认
+
+2026-05-07 已按当前仓库状态完成一次归档复核，结论为：Sprint 3 可以正式判定为完成并归档。
+
+本次归档复核依据如下：
+
+- Sprint 3 backlog 中 `SB-S03-01` 到 `SB-S03-05` 的交付项均已有实现与对照记录。
+- 当前工作区 `git status --short` 为空，说明 Sprint 3 收口内容已处于干净状态。
+- 已重新执行 cloud 与 web 的 Sprint 3 相关验证：`pnpm --filter @mcu-ai-platform/cloud test`、`pnpm --filter @mcu-ai-platform/web test`、`pnpm --filter @mcu-ai-platform/cloud typecheck`、`pnpm --filter @mcu-ai-platform/web typecheck`，结果均通过。
+
+按上述复核结果，Sprint 4 及后续阶段应以本文件和现有项目对象契约作为新的执行基线，不再把 Sprint 3 视为进行中状态。

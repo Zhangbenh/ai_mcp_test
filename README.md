@@ -33,9 +33,12 @@ scripts/         根级启动、构建与检查脚本
 7. 复制 `.env.example` 到所需的 `.env` 文件，或按 [docs/local-development.md](docs/local-development.md) 的说明分模块配置。
 8. 启动占位工程：
 
-- `pnpm dev:web`
-- `pnpm dev:cloud`
-- `pnpm dev:companion`
+- `pnpm dev:stack`
+
+如需查看状态或停止由仓库脚本拉起的本地进程：
+
+- `pnpm dev:stack:status`
+- `pnpm dev:stack:stop`
 
 ## 质量门禁
 

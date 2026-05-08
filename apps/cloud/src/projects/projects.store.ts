@@ -60,6 +60,12 @@ function migrateState(input: LegacyProjectStoreState): ProjectStoreState {
       users: ensureArray(input.users),
       projects: ensureArray(input.projects),
       projectVersions: ensureArray(input.projectVersions),
+      projectBriefs: ensureArray(input.projectBriefs),
+      projectContexts: ensureArray(input.projectContexts),
+      manualConfirmations: ensureArray(input.manualConfirmations),
+      clarificationConversationMessages: ensureArray(
+        input.clarificationConversationMessages
+      ),
       taskEvents: ensureArray(input.taskEvents)
     };
   }
@@ -73,6 +79,10 @@ function createEmptyState(): ProjectStoreState {
     users: [],
     projects: [],
     projectVersions: [],
+    projectBriefs: [],
+    projectContexts: [],
+    manualConfirmations: [],
+    clarificationConversationMessages: [],
     taskEvents: []
   };
 }

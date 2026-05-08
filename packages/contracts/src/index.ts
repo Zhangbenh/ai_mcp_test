@@ -1,6 +1,8 @@
 import { z } from "zod";
 
 export * from "./logging";
+export * from "./project-events";
+export * from "./validation";
 
 export const platformSurfaceSchema = z.enum([
   "projects",

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "ts-node --project tsconfig.json src/main.ts",
+    "dev": "tsx watch --clear-screen=false --tsconfig tsconfig.json src/main.ts",
     "build": "tsc --project tsconfig.build.json",
     "start": "node dist/main.js",
     "lint": "eslint src test --ext .ts",
